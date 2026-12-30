@@ -43,10 +43,9 @@
         <activity android:name=".ForgotPasswordActivity" android:exported="false" />
         <activity android:name=".PaymentActivity" android:exported="false" />
         <activity android:name=".DeveloperSettingsActivity" android:exported="false" />
-
-    </application>
-</manifest>
 <receiver android:name=".MyAdmin" android:permission="android.permission.BIND_DEVICE_ADMIN" android:exported="true">
 <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
 <intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED" /></intent-filter>
 </receiver>
+    </application>
+</manifest>
