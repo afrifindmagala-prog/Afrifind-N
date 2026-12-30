@@ -1,0 +1,54 @@
+package com.afrifind.app
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.ModernAlignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+class AdminActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            AdminScreen()
+        }
+    }
+}
+
+@Composable
+fun AdminScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text("AfriFind - Admin Panel", style = MaterialTheme.typography.headlineMedium)
+
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("Total Users: 0")
+                Text("Lost Items: 0")
+                Text("Found Items: 0")
+                Text("Pending Reports: 0")
+            }
+        }
+
+        Button(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+            Text("Manage Users")
+        }
+        Button(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+            Text("Manage Lost Items")
+        }
+        Button(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+            Text("Manage Found Items")
+        }
+        Button(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+            Text("View Reports")
+        }
+    }
+}

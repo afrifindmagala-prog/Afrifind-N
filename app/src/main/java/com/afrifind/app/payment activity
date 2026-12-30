@@ -1,0 +1,63 @@
+package com.afrifind.app
+
+import android.content.Context
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.RadioGroup
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+
+class PaymentActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_payment)
+
+        val prefs = getSharedPreferences("AfriFindSettings", Context.MODE_PRIVATE)
+        val price = prefs.getString("PRICE", "2000") ?: "2000"
+        val mtnReceiving = prefs.getString("MTN_NUMBER", "Not set") ?: "Not set"
+        val airtelReceiving = prefs.getString("AIRTEL_NUMBER", "Not set") ?: "Not set"
+
+        val priceText = findViewById<TextView>(R.id.priceText)
+        val receivingText = findViewById<TextView>(R.id.receivingText)
+        val phoneInput = findViewById<EditText>(R.id.userPhone)
+        val networkGroup = findViewById<RadioGroup>(R.id.networkGroup)
+        val payBtn = findViewById<Button>(R.id.payBtn)
+
+        priceText.text = "Pay $price UGX / Month"
+
+        // Update receiving number when user changes network
+        networkGroup.setOnCheckedChangeListener { _, checkedId ->
+            receivingText.text = if (checkedId == R.id.radioMtn) {
+                "Paying to MTN: $mtnReceiving"
+            } else {
+                "Paying to Airtel: $airtelReceiving"
+            }
+        }
+        // Default MTN
+        receivingText.text = "Paying to MTN: $mtnReceiving"
+
+        payBtn.setOnClickListener {
+            val phone = phoneInput.text.toString()
+            if (phone.length < 10) {
+                Toast.makeText(this, "Enter your MoMo number", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val network = if (networkGroup.checkedRadioButtonId == R.id.radioMtn) "MTN" else "Airtel"
+            // Betting-style prompt
+            AlertDialog.Builder(this)
+                .setTitle("Check Your Phone")
+                .setMessage("We sent a prompt to $phone ($network).\nEnter your MoMo PIN to approve $price UGX.\n\nFor REAL MTN/Airtel, this is where the real MoMo API will be connected.")
+                .setPositiveButton("I HAVE PAID") { _, _ ->
+                    // Save that user paid
+                    prefs.edit().putBoolean("HAS_PAID", true).apply()
+                    Toast.makeText(this, "Payment Successful! Account Activated for 1 Month", Toast.LENGTH_LONG).show()
+                    finish()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+        }
+    }
+}
